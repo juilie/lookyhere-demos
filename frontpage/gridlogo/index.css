@@ -48,3 +48,38 @@
         transform: rotate(360deg);
     }
 }
+
+/* mouse trail: little flowers drop off the cursor, drift down and fade.
+   The container is created by index.js on devices with a mouse. */
+.trail-field {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 999;
+}
+
+.trail-flower {
+    position: absolute;
+    will-change: transform, opacity;
+    /* --dx (sideways drift) and --rot (tumble) are randomized per flower */
+    animation: trail-puff 0.9s ease-out forwards;
+}
+
+.trail-flower img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@keyframes trail-puff {
+    from {
+        opacity: 0.9;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+    to {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + 34px))
+            scale(0.3) rotate(var(--rot, 60deg));
+    }
+}
