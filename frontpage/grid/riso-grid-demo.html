@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riso Grid — no image map needed</title>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./index.css">
+<style>
+  :root {
+    --green:   #8dc63f;
+    --pink:    #f184c0;
+    --blue:    #8ed0dd;
+    --orange:  #e0812b;
+    --yellow:  #f2ea3b;
+    --purple:  #9b7fc7;
+    --magenta: #ef5ba1;
+    --ink:     #111;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    /* The black "hand-drawn grid lines" are just the page background
+       showing through the grid gaps */
+    background-image: url('../../assets/images/papertexture.png');
+    font-family: 'Gochi Hand', 'Comic Sans MS', cursive;
+    min-height: 100vh;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr 1fr;
+    grid-template-rows: repeat(3, minmax(180px, 30vh));
+    grid-template-areas:
+      "mail    projects newsletter"
+      "gallery about    riso"
+      "shop    press    workshops";
+    gap: 7px;               /* width of the wobbly black lines */
+    padding: 7px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* Sits between the falling flowers and the tiles: a translucent paper
+     wash that dilutes the flower colors (so they read as light, not
+     saturated/dark) before the tiles color-burn into that backdrop,
+     instead of color-burning straight into a raw flower. */
+  .grid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url('../../assets/images/papertexture.png');
+    opacity: .95;
+  }
+
+  /* ------------------------------------------------------------------
+     TECHNIQUE 1 — wobbly hand-drawn edges
+     An SVG displacement filter warps every straight edge of the tile,
+     so the black gaps between tiles read as shaky pen lines.
+     ------------------------------------------------------------------ */
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.2rem;
+    text-decoration: none;
+    color: var(--ink);
+    filter: url(#wobble);
+    overflow: visible;
+    cursor: pointer;
+    transition: transform .15s ease;
+    mix-blend-mode: color-burn;
+  }
+  .tile:hover, .tile:focus-visible {
+    /* transform: rotate(-1deg) scale(1.02); */
+    z-index: 3;
+    outline: none;
+    filter: brightness(1.2) saturate(1.2) contrast(1.2);
+  }
+  .tile:focus-visible { box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--ink); }
+
+  /* ------------------------------------------------------------------
+     TECHNIQUE 2 — riso misregistration
+     A ::before duplicates the tile's shape in a second color and is
+     nudged a few px off. multiply makes overlaps blend like ink.
+     ------------------------------------------------------------------ */
+  .tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--offset, transparent);
+    transform: translate(var(--dx, 6px), var(--dy, 5px)) rotate(var(--r, 0.4deg));
+    mix-blend-mode: multiply;
+    z-index: -1;
+    opacity: .9;
+  }
+
+  /* main ink layer of each tile */
+  .tile { background: var(--paper); }
+
+  /* ------------------------------------------------------------------
+     TECHNIQUE 3 — scribbled white highlight behind words
+     A blobby pseudo-element with lopsided 8-value border-radius,
+     slightly rotated. The wobble filter roughs it up further.
+     ------------------------------------------------------------------ */
+  .scribble {
+    position: relative;
+    font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+    line-height: 1;
+    text-align: center;
+    padding: .35em .6em;
+    z-index: 1;
+  }
+  .scribble::before {
+    content: "";
+    position: absolute;
+    inset: -0.1em -0.3em;
+    background: #fff;
+    border-radius: 58% 42% 61% 39% / 43% 57% 39% 62%;
+    transform: rotate(-2.5deg);
+    z-index: -1;
+  }
+  .scribble.no-blob::before { display: none; }
+
+  /* per-tile palette + offset direction (vary these so the
+     misregistration doesn't look mechanical) */
+  .mail       { grid-area: mail;       --paper: var(--green);  --offset: var(--blue);    --dx: -7px; --dy: 6px; }
+  .projects   { grid-area: projects;   --paper: var(--pink);   --offset: var(--orange);  --dx: 8px;  --dy: -5px; }
+  .newsletter { grid-area: newsletter; --paper: var(--blue);   --offset: var(--magenta); --dx: 6px;  --dy: 7px; }
+  .gallery    { grid-area: gallery;    --paper: var(--blue);   --offset: var(--purple);  --dx: -6px; --dy: -6px; }
+  .about      { grid-area: about;   mix-blend-mode:normal;    --dx: 9px;  --dy: 6px; overflow: hidden; }
+  /* No SVG/CSS filter on this tile at all (base or hover): filtering an
+     element containing an animated webp forces the browser to rasterize
+     it into an offscreen composite, which tends to freeze the animated
+     image's frame playback. */
+  .about, .about:hover, .about:focus-visible { filter: none; }
+  .riso       { grid-area: riso;       --paper: var(--orange); --offset: var(--purple);  --dx: 7px;  --dy: -7px; }
+  .shop       { grid-area: shop;       --paper: var(--magenta);--offset: var(--yellow);  --dx: -8px; --dy: 7px; }
+  .press      { grid-area: press;      --paper: var(--yellow); --offset: var(--pink);    --dx: 6px;  --dy: 8px; }
+  .workshops  { grid-area: workshops;  --paper: var(--purple); --offset: var(--orange);  --dx: -6px; --dy: -7px; }
+
+  /* the About tile: white torn-paper card on black */
+  .about .card {
+    background: #fff;
+    padding: 1rem 1.35rem 1.1rem;
+    border-radius: 4% 12% 6% 10% / 12% 5% 14% 6%;
+    transform: rotate(-.8deg);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    width: 100%;
+    max-width: 20rem;
+  }
+  .about .card-logo {
+    display: block;
+    width: 100%;
+    max-height: clamp(6.5rem, 17vh, 10rem);
+    object-fit: contain;
+  }
+  .about .card-info {
+    font-size: clamp(0.85rem, 1.75vw, 1.1rem);
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+  }
+  .about .card-hours {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.2em;
+    white-space: nowrap;
+  }
+  .about .card-address {
+    display: block;
+  }
+  .about .card small {
+    display: inline-block;
+    border: 3px solid var(--ink);
+    padding: .1em .6em;
+    font-size: .55em;
+    transform: rotate(1.5deg);
+    margin-bottom: .4em;
+  }
+
+  /* newsletter input drawn as a wobbly box */
+  .newsletter input {
+    font-family: inherit;
+    font-size: 1.1rem;
+    border: 3px solid var(--ink);
+    background: #fff;
+    padding: .4em .8em;
+    width: 85%;
+    transform: rotate(.6deg);
+  }
+  .newsletter input:focus { outline: 3px dashed var(--ink); outline-offset: 3px; }
+
+  /* little doodles are inline SVGs so they wobble with the filter */
+  .doodle { width: 90px; height: auto; }
+
+  /* footer: mission blurb + donate + social */
+  .site-footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem 2rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .site-blurb {
+    font-size: clamp(1rem, 2.1vw, 1.3rem);
+    line-height: 1.45;
+    max-width: 40rem;
+    margin: 0 auto 1.25rem;
+  }
+  .site-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .site-actions a {
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform .15s ease;
+  }
+  .site-actions a:hover,
+  .site-actions a:focus-visible {
+    transform: rotate(-1deg) scale(1.04);
+    outline: none;
+  }
+  .site-actions a:focus-visible {
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--ink);
+  }
+  .site-actions .donate img {
+    display: block;
+    height: clamp(2.75rem, 6vw, 3.75rem);
+    width: auto;
+  }
+  .site-actions .instagram {
+    font-size: clamp(1.05rem, 2.3vw, 1.35rem);
+    border: 3px solid var(--ink);
+    padding: 0.4em 1em;
+    background: #fff;
+    transform: rotate(1deg);
+  }
+
+  @media (max-width: 640px) {
+    .grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: none;
+      grid-auto-rows: minmax(140px, auto);
+      grid-template-areas: "about" "workshops" "riso" "shop" "gallery" "press" "projects" "mail" "newsletter";
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tile { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="flower-field" id="flower-field"></div>
+
+  <script src="index.js"></script>
+
+<!-- ==================================================================
+     TECHNIQUE 1 (the filter itself): feTurbulence generates noise,
+     feDisplacementMap uses it to push pixels around, so every straight
+     CSS edge comes out looking drawn by hand. Tune baseFrequency
+     (wave size) and scale (wobble amount).
+     ================================================================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="wobble">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="3" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<nav class="grid" aria-label="Site sections">
+
+  <a class="tile mail" href="#mail-art-club">
+    <span class="scribble">Mail<br>Art Club</span>
+  </a>
+
+  <a class="tile projects" href="#projects">
+    <span class="scribble">Projects</span>
+  </a>
+
+  <a class="tile newsletter" href="#newsletter">
+    <span class="scribble" style="font-size:1.4rem">Sign up for newsletter</span>
+    <input type="email" placeholder="you@earth.net" aria-label="Email address">
+  </a>
+
+  <a class="tile gallery" href="#gallery">
+    <span class="scribble">Gallery</span>
+  </a>
+
+  <a class="tile about" href="#about">
+    <span class="card">
+      <img class="card-logo" src="../../assets/images/lookycrop.webp" alt="LOOKY HERE">
+      <span class="card-info">
+        <span class="card-hours">OPEN DAILY 12:00–5:00</span>
+        <span class="card-address">28 Chapman street<br>Greenfield, MA 01301</span>
+      </span>
+    </span>
+  </a>
+
+  <a class="tile riso" href="#riso">
+    <span class="scribble no-blob" style="letter-spacing:.35em">RISO</span>
+    <!-- inline doodle: printer -->
+    <svg class="doodle" viewBox="0 0 100 80" fill="#fff" stroke="#111" stroke-width="3">
+      <rect x="30" y="8" width="42" height="30" rx="2"/>
+      <rect x="12" y="34" width="76" height="16" rx="3"/>
+      <rect x="34" y="46" width="36" height="26" rx="2"/>
+    </svg>
+  </a>
+
+  <a class="tile shop" href="#shop">
+    <span class="scribble">SHOP</span>
+    <!-- envelope doodle -->
+    <svg class="doodle" viewBox="0 0 100 62" fill="#fff" stroke="#111" stroke-width="3">
+      <rect x="4" y="6" width="92" height="52" rx="2"/>
+      <path d="M4 8 L50 38 L96 8" fill="none"/>
+    </svg>
+  </a>
+
+  <a class="tile press" href="#press">
+    <span class="scribble no-blob" style="letter-spacing:.25em">PRESS</span>
+    <svg class="doodle" viewBox="0 0 140 70" fill="#fff" stroke="#111" stroke-width="3">
+      <path d="M8 14 L58 8 L62 60 L12 66 Z"/>
+      <rect x="18" y="18" width="24" height="12" transform="rotate(-4 30 24)"/>
+      <path d="M78 12 L132 16 L128 62 L74 58 Z"/>
+      <rect x="88" y="30" width="30" height="10"/>
+    </svg>
+  </a>
+
+  <a class="tile workshops" href="#workshops">
+    <span class="scribble" style="font-size:1.5rem">Workshops &amp; Events</span>
+    <!-- calendar doodle -->
+    <svg class="doodle" viewBox="0 0 120 80" stroke="#111" stroke-width="2.5" fill="#fff">
+      <rect x="4" y="6" width="112" height="68" rx="3"/>
+      <path d="M4 24 H116 M4 42 H116 M4 60 H116 M32 6 V74 M60 6 V74 M88 6 V74" fill="none"/>
+    </svg>
+  </a>
+
+</nav>
+
+<footer class="site-footer">
+  <p class="site-blurb">Looky Here is a 501(c)(3) arts non-profit, community Risograph print shop, art book press, thrift store for art supplies, art gallery, and workshop/event space.</p>
+  <div class="site-actions">
+    <a class="donate" href="#donate"><img src="../../assets/images/buttons/donate.png" alt="Donate"></a>
+    <a class="instagram" href="https://www.instagram.com/lookyhere/" target="_blank" rel="noopener noreferrer">Instagram</a>
+  </div>
+</footer>
+
+</body>
+</html>

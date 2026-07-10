@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbit Nav Demo</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --panel: #ffee83;
+    --accent: #ffb347;
+    --text: #000000;
+    --muted: #8b8d9c;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+
+  h1 {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.25rem;
+  }
+
+  p.sub {
+    color: var(--muted);
+    margin-top: 0;
+    margin-bottom: 3rem;
+    font-size: 0.95rem;
+  }
+
+  /* ---------- ORBIT CONTAINER ---------- */
+  .orbit {
+    position: relative;
+    width: min(70vmin, 560px);
+    aspect-ratio: 1 / 1;
+    container-type: inline-size; /* enables cqi units for children */
+  }
+
+  .center-image {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 34%;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2;
+  }
+
+  .icon-wrap {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 0; height: 0; /* anchor point only */
+  }
+
+  /* the rotate -> translate -> counter-rotate trick keeps icons upright */
+  .icon-pos {
+    transform: rotate(var(--angle)) translate(var(--radius)) rotate(calc(var(--angle) * -1));
+  }
+
+  .icon {
+    position: absolute;
+    top: 0; left: 0;
+    transform: translate(-50%, -50%);
+    width: clamp(44px, 10.5cqi, 64px);
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: clamp(1.1rem, 4cqi, 1.6rem);
+    text-decoration: none;
+    color: var(--text);
+    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+    /* organic float */
+    /* animation-name: float; */
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+  }
+  .icon-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .icon:hover {
+    /* background: var(--accent); */
+    color: var(--bg);
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+
+  .icon .label {
+    position: absolute;
+    top: 110%;
+    white-space: nowrap;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  @keyframes float {
+    0%   { margin-top: 0px;  margin-left: 0px; }
+    50%  { margin-top: -10px; margin-left: 6px; }
+    100% { margin-top: 0px;  margin-left: 0px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .icon { animation: none; }
+  }
+
+  /* ---------- MOBILE: collapse to vertical list ---------- */
+  @media (max-width: 640px) {
+    .orbit {
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .center-image {
+      position: static;
+      transform: none;
+      width: 96px;
+      margin-bottom: 0.5rem;
+    }
+    .icon-wrap {
+      position: static;
+      width: 100%; height: auto;
+    }
+    .icon-pos { transform: none; }
+    .icon {
+      position: static;
+      transform: none !important;
+      width: 100%;
+      aspect-ratio: auto;
+      border-radius: 14px;
+      padding: 0.9rem 1.1rem;
+      justify-content: flex-start;
+      gap: 0.75rem;
+      animation: none;
+      font-size: 1.1rem;
+    }
+    .icon .label {
+      position: static;
+      opacity: 1;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- <h1>Looky Here</h1>
+  <p class="sub">resize the window — circle becomes a stacked list under 640px</p> -->
+
+  <div class="orbit">
+    <div class="center-image"><img src="../../assets/images/lookycrop.webp" alt="Looky Here" id="looky-image"></div>
+
+    <div class="icon-wrap">
+      <div class="icon-pos" style="--angle: -92deg; --radius: 40cqi;">
+        <a class="icon" href="#" style="animation-duration:4.2s; animation-delay:0s;">
+          <img src="../../assets/images/home/events.png" alt="Events" class="icon-image">
+          <span class="label">Events</span>
+        </a>
+      </div>
+    </div>
+    <div class="icon-wrap">
+      <div class="icon-pos" style="--angle: -42deg; --radius: 43cqi;">
+        <a class="icon" href="#" style="animation-duration:5.1s; animation-delay:0.35s;">
+          <img src="../../assets/images/home/newsletter.png" alt="newsletter" class="icon-image">
+          <span class="label">newsletter</span>
+        </a>
+      </div>
+    </div>
+    <div class="icon-wrap">
+      <div class="icon-pos" style="--angle: 8deg; --radius: 39cqi;">
+        <a class="icon" href="#" style="animation-duration:4.6s; animation-delay:0.7s;">
+          <img src="../../assets/images/home/press.png" alt="Press" class="icon-image">
+          <span class="label">Press</span>
+        </a>
+      </div>
+    </div>
+    <div class="icon-wrap">
+      <div class="icon-pos" style="--angle: 53deg; --radius: 41cqi;">
+        <a class="icon" href="#" style="animation-duration:5.6s; animation-delay:1.05s;">
+          <img src="../../assets/images/home/projects.png" alt="Projects" class="icon-image">
+          <span class="label">Projects</span>
+        </a>
+      </div>
+    </div>
+    <div class="icon-wrap">
+      <div class="icon-pos" style="--angle: 98deg; --radius: 38cqi;">
+        <a class="icon" href="#" style="animation-duration:4.9s; animation-delay:1.4s;">
+          <img src="../../assets/images/home/riso.png" alt="Riso" class="icon-image">
+          <span class="label">Riso</span>
+        </a>
+      </div>
+    </div>
+    <div class="icon-wrap">
+      <div class="icon-pos" style="--angle: 142deg; --radius: 42cqi;">
+        <a class="icon" href="#" style="animation-duration:5.3s; animation-delay:0.2s;">
+            <img src="../../assets/images/home/events.png" alt="Events" class="icon-image">
+            <span class="label">Events</span>
+        </a>
+      </div>
+    </div>
+    <div class="icon-wrap">
+      <div class="icon-pos" style="--angle: 188deg; --radius: 40cqi;">
+        <a class="icon" href="#" style="animation-duration:4.4s; animation-delay:0.85s;">
+            <img src="../../assets/images/home/projects.png" alt="Projects" class="icon-image">
+            <span class="label">Projects</span>
+        </a>
+      </div>
+    </div>
+    <div class="icon-wrap">
+      <div class="icon-pos" style="--angle: 232deg; --radius: 41cqi;">
+        <a class="icon" href="#" style="animation-duration:5.0s; animation-delay:1.2s;">
+            <img src="../../assets/images/home/newsletter.png" alt="newsletter" class="icon-image">
+            <span class="label">newsletter</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

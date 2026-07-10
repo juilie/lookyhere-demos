@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Looky Example Page</title>
+    <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+    <header>
+        <!-- add nav bar here -->
+         <img src="../assets/images/lookyherelogo.webp" alt="Looky Here Logo">
+        <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <nav id="site-nav">
+            <ul>
+                <li><a href="#">Donate</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Thrift Store</a></li>
+                <li><a href="#">Contact</a></li>
+                <li class="more">
+                    <button class="more-toggle" aria-expanded="false" aria-controls="more-menu">More ▾</button>
+                    <ul class="more-menu" id="more-menu">
+                        <li><a href="#">Workshops</a></li>
+                        <li><a href="#">Risograph</a></li>
+                        <li><a href="#">Looky Here Press</a></li>
+                        <li><a href="#">Memberships</a></li>
+                        <li><a href="#">Shop</a></li>
+                        <li><a href="#">Gallery</a></li>
+                        <li><a href="#">Projects</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1><img src="../assets/images/thrift.gif" alt="Frequently Asked Questions"></h1>
+        <img class="photo float-left" src="../assets/images/thrift.jpg" alt="Inside the thrift store: shelves of donated art supplies and frames">
+        <section class="tiles faq">
+            <div class="tile">
+                <h2>When is the Thrift Store open?</h2>
+
+                <p>The thrift store is open daily 12:00-5:00.</p>
+            </div>
+
+            <div class="tile">
+                <h2>Do you take donations?</h2>
+
+                <p>Yes! The thrift store is completely stocked by donations from the community. Looky Here sorts and organized the donations and makes them available to the community for low prices. Donations can be dropped off during our daily open hours. Please do not leave donations at the door when the shop is closed.</p>
+            </div>
+
+            <div class="tile">
+                <h2>What kind of items do you have?</h2>
+
+                <p>We have a collection of donated yarn, knitting needles, papers, notebooks, pencils, markers, fabrics, sewing notions, paints, brushes, cameras, picture frames and more!</p>
+            </div>
+
+            <img class="photo float-right" src="../assets/images/thrift2.jpg" alt="Sorted donation bins and organized supplies in the thrift store">
+
+            <div class="tile">
+                <h2>What kind of items will and won’t you take?</h2>
+
+                <p>We will happily take any art supplies, music equipment or tools that are on good condition and have potential for future use. We will not take dried or nearly empty paint or glue, small scraps of fabric, or collections of recycling such as toilet paper tubes or bottle caps.</p>
+            </div>
+
+            <div class="tile">
+                <h2>Will you pay for my items or take them on consignment?</h2>
+
+                <p>Unfortunately not. Looky Here is not a pawn shop and cannot offer payment nor consignment for your donations. We are, however, a certified non profit and can offer you a tax deductible receipt for any donation.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="./index.js"></script>
+</body>
+</html>

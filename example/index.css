@@ -1,0 +1,451 @@
+:root {
+    --green:   #8dc63f;
+    --pink:    #f184c0;
+    --blue:    #8ed0dd;
+    --orange:  #e0812b;
+    --yellow:  #f2ea3b;
+    --purple:  #9b7fc7;
+    --magenta: #ef5ba1;
+}
+
+/* count padding/borders inside declared widths, so width:100% +
+   padding (photos, tiles) can never overflow the screen */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    /* background-color: #8ed0dd; */
+    background-image: url('../assets/images/papertexture.png');
+    background-blend-mode: multiply;
+    /* background-color: #862e2e; */
+    background-color: #862e2e;
+}
+
+main {
+    /* background-color: antiquewhite; */
+    background-color: #f4c3f3;
+    background-blend-mode: multiply;
+    /* background-color: #ffffff; */
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #000;
+    border-radius: 10px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    text-align: center;
+    margin: 0 auto;
+    width: fit-content;
+    /* the glitter graphic scales down instead of overflowing on phones */
+    max-width: 100%;
+}
+
+h1 img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+
+header {
+    background-color: #000;
+    background-image: url('../assets/images/thumb_BRICK49.jpg');
+    color: #fff;
+    padding: 10px 24px;
+    /* navbar layout: logo pinned left, nav links pushed to the right */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+}
+
+header img {
+    height: 52px;
+    width: auto;
+    padding: 2px;
+    display: block;
+    background-color: black;
+    border: 2px solid rgb(234, 125, 58);
+    outline: 2px solid black;
+    
+}
+
+/* hamburger only exists on mobile; desktop keeps the sign links */
+.nav-toggle {
+    display: none;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* each link is its own little sign mounted on the brick,
+   like the logo sign — paper face, hung slightly crooked */
+nav ul li a,
+.more-toggle {
+    display: block;
+    padding: 0.35em 0.8em;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.2em;
+    font-weight: bold;
+    background-color: #000000;
+
+    background-blend-mode: multiply;
+    border: 2px solid #ea7d3a;
+    outline: 2px solid black;
+    /* box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.55); */
+    /* transition: transform 0.15s ease, box-shadow 0.15s ease; */
+}
+
+nav ul li:nth-child(odd) a  { transform: rotate(-2deg); }
+nav ul li:nth-child(even) a { transform: rotate(1.5deg); }
+
+/* the sign straightens and lifts off the wall on hover */
+nav ul li a:hover,
+nav ul li a:focus-visible,
+.more-toggle:hover,
+.more-toggle:focus-visible {
+    transform: rotate(0deg) scale(1.06);
+    box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.55);
+}
+
+/* the "More" sign: a button that drops open a board of extra links */
+.more {
+    position: relative;
+}
+
+.more-toggle {
+    font-family: inherit;
+    cursor: pointer;
+    transform: rotate(-2deg);
+}
+
+.more-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 20;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    min-width: 11em;
+    padding: 16px;
+    background-color: #000;
+    background-image: url('../assets/images/thumb_BRICK49.jpg');
+    border: 2px solid #ea7d3a;
+    outline: 2px solid black;
+    box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.55);
+}
+
+.more.open .more-menu,
+.more:hover .more-menu,
+.more:focus-within .more-menu {
+    display: flex;
+}
+
+/* invisible bridge over the 12px gap between the sign and the board,
+   so the menu doesn't vanish while the mouse crosses it */
+.more-menu::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 0;
+    right: 0;
+    height: 14px;
+}
+
+.more-menu li a {
+    text-align: center;
+}
+
+.tiles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    /* let each tile end where its content ends instead of
+       stretching to match the tallest tile in the row */
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.tile {
+    padding: 24px 28px;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75em;
+    /* the texture is very faint (79–99% white), so stack it three times —
+       each multiply pass compounds the grain until it actually shows */
+    background-image:
+        url('../assets/images/papertexture.png'),
+        url('../assets/images/papertexture.png'),
+        url('../assets/images/papertexture.png');
+    background-color: var(--paper, #fff);
+    background-blend-mode: multiply;
+    position: relative;
+    opacity: 0.9;
+}
+
+/* cycle tiles through the riso palette, same order as the front-page grid */
+.tile:nth-of-type(7n+1) { --paper: var(--green); }
+.tile:nth-of-type(7n+2) { --paper: var(--pink); }
+.tile:nth-of-type(7n+3) { --paper: var(--blue); }
+.tile:nth-of-type(7n+4) { --paper: var(--orange); }
+.tile:nth-of-type(7n+5) { --paper: var(--magenta); }
+.tile:nth-of-type(7n+6) { --paper: var(--yellow); }
+.tile:nth-of-type(7n+7) { --paper: var(--purple); }
+
+.tile h2 {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #000;
+    text-align: center;
+    margin: 0 0 0.25em;
+    padding-bottom: 0.4em;
+    border-bottom: 3px solid rgba(0, 0, 0, 0.7);
+}
+
+.tile p {
+    font-size: 1.05em;
+    line-height: 1.5;
+    color: #000;
+    margin: 0;
+}
+
+/* pricing rows: bold price on the left, dotted leader to the label */
+.price-list {
+    list-style: none;
+    margin: 0.25em 0;
+    padding: 0;
+    font-size: 1.05em;
+}
+
+.price-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5em;
+    padding: 0.45em 0;
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.4);
+}
+
+.price-list li:last-child {
+    border-bottom: none;
+}
+
+.price-list strong {
+    font-size: 1.25em;
+    min-width: 3.2em;
+}
+
+.tile .note {
+    margin-top: auto;
+    font-size: 0.9em;
+    line-height: 1.5;
+    background: rgba(255, 255, 255, 0.55);
+    border-left: 4px solid rgba(0, 0, 0, 0.7);
+    padding: 0.7em 0.9em;
+}
+
+/* FAQ layout: block flow (not flex) so the tiles can wrap around the
+   floated photos — each tile narrows beside a photo, then stretches
+   back to full width once the text runs past it */
+.faq {
+    display: block;
+}
+
+.faq .tile {
+    max-width: none;
+    margin-bottom: 20px;
+    /* overflow creates a block formatting context: the whole tile
+       (background included) sits beside the float instead of the
+       colored box sliding underneath the photo */
+    overflow: hidden;
+}
+
+.faq .tile h2 {
+    font-size: 1.35em;
+    text-align: left;
+    border-bottom-width: 2px;
+}
+
+.tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    z-index: -1;
+    opacity: 0.5;
+  }
+
+/* the thrift photos: polaroid-style snapshots the FAQ wraps around —
+   floated so tiles sit beside them, then take the full width once
+   the text runs past the photo */
+.photo {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    background-color: #fff;
+    background-image:
+        url('../assets/images/papertexture.png'),
+        url('../assets/images/papertexture.png');
+    background-blend-mode: multiply;
+    padding: 12px 12px 34px;
+    box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.35);
+    transition: transform 0.15s ease;
+}
+
+.photo:hover { transform: rotate(0deg) scale(1.03); }
+
+.float-left {
+    float: left;
+    margin: 6px 24px 20px 6px;
+    transform: rotate(-2deg);
+}
+
+.float-right {
+    float: right;
+    margin: 6px 6px 20px 24px;
+    transform: rotate(1.5deg);
+}
+
+/* contain the floats so they never spill out of the page card */
+main::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* no room to wrap on small screens: photos become centered blocks,
+   the header stacks and centers, and spacing tightens up */
+@media (max-width: 640px) {
+    .float-left, .float-right {
+        float: none;
+        display: block;
+        margin: 0 auto 20px;
+    }
+
+    header {
+        padding: 10px 14px;
+    }
+
+    /* the hamburger: a little black sign like the nav links */
+    .nav-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        padding: 10px 9px;
+        background-color: #000;
+        border: 2px solid #ea7d3a;
+        outline: 2px solid black;
+        cursor: pointer;
+        /* stays clickable above the page dim while the sheet is open */
+        position: relative;
+        z-index: 6;
+    }
+
+    .nav-toggle .bar {
+        width: 24px;
+        height: 3px;
+        background: #fff;
+        transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    /* hamburger becomes an X while the sheet is open */
+    body.nav-open .nav-toggle .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    body.nav-open .nav-toggle .bar:nth-child(2) { opacity: 0; }
+    body.nav-open .nav-toggle .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* the nav itself: a brick sheet parked below the viewport that
+       slides up when the hamburger opens it */
+    nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 10;
+        background-color: #000;
+        background-image: url('../assets/images/thumb_BRICK49.jpg');
+        border-top: 3px solid #ea7d3a;
+        border-radius: 16px 16px 0 0;
+        box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.45);
+        padding: 28px 20px calc(28px + env(safe-area-inset-bottom));
+        transform: translateY(105%);
+        transition: transform 0.3s ease;
+        /* 11 links can outgrow a short phone screen */
+        max-height: 75vh;
+        overflow-y: auto;
+    }
+
+    /* no dropdown inside the sheet: hide the More button and show
+       its links flat in the list with everything else */
+    .more-toggle {
+        display: none;
+    }
+
+    .more-menu {
+        display: flex;
+        position: static;
+        flex-direction: column;
+        gap: 18px;
+        min-width: 0;
+        padding: 0;
+        background: none;
+        border: none;
+        outline: none;
+        box-shadow: none;
+    }
+
+    body.nav-open nav {
+        transform: translateY(0);
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav ul li a {
+        display: block;
+        min-width: 10em;
+        text-align: center;
+    }
+
+    /* dim the page behind the open sheet */
+    body.nav-open::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 5;
+        background: rgba(0, 0, 0, 0.45);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        nav, .nav-toggle .bar {
+            transition: none;
+        }
+    }
+
+    main {
+        margin: 12px;
+        padding: 14px;
+    }
+
+    .tile {
+        padding: 18px 20px;
+    }
+}

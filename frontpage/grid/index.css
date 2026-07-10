@@ -1,0 +1,50 @@
+/* --- Falling flowers, continuous for as long as you're on the page --- */
+
+.flower-field {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+    -webkit-mask-image: url('https://i.ibb.co/Sf8sH9b/textured-paper-light.png');
+    mask-image: url('https://i.ibb.co/Sf8sH9b/textured-paper-light.png');
+    mix-blend-mode: multiply;
+}
+
+.flower {
+    position: absolute;
+    top: -10vh;
+    will-change: transform;
+    animation-name: fall;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+    animation-fill-mode: forwards;
+}
+
+.flower img {
+    display: block;
+    width: 100%;
+    height: auto;
+    animation-name: spin;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(120vh);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}

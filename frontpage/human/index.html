@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>looky</title>
+    <!-- import p5 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    
+    <h1>looky</h1>
+    <script>
+        const flowers = [];
+
+        function setup() {
+            createCanvas(windowWidth, windowHeight);
+            for (let i = 0; i < 10; i++) {
+                const x = Math.random() * windowWidth;
+                const y = Math.random() * windowHeight;
+                const speed = 1 + Math.random() * 2;
+                const rotation = Math.random() * 360;
+                flowers.push(new Flower(x, y, 100, randomColor(), speed, rotation));
+            }
+        }
+        let img;
+
+        function preload() {
+            img = loadImage('../../assets/images/flowers/pink.png');
+        }
+        
+        const colors = ['pink', 'blue', 'purple'];
+        function randomColor() {
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+
+        class Flower {
+            constructor(x, y, size, color, speed, rotation) {
+                this.x = x;
+                this.y = y;
+                this.size = size;
+                this.img = loadImage(`../../assets/images/flowers/${color}.png`);
+                this.speed = speed;
+                this.rotation = rotation;
+            }
+            update() {
+                this.y += this.speed;
+                if (this.y > windowHeight) {
+                    this.y = 0;
+                }
+            }
+
+            draw() {
+                push();
+                translate(this.x, this.y);
+                rotate(this.rotation);
+                image(this.img, 0, 0, this.size, this.size);
+                pop();
+            }
+        }
+
+        function draw() {
+            background(220);
+            flowers.forEach(flower => {
+                flower.update();
+                flower.draw();
+            });
+        }
+   
+    </script>
+</body>
+</html>

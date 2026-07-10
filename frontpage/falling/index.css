@@ -1,0 +1,116 @@
+body, html {
+    padding: 0;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+html {
+    background: url('https://i.ibb.co/Sf8sH9b/textured-paper-light.png');
+    
+        
+}
+
+/* --- Falling flowers, continuous for as long as you're on the page --- */
+
+.flower-field {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+            -webkit-mask-image:  url('https://i.ibb.co/Sf8sH9b/textured-paper-light.png');
+        mask-image:  url('https://i.ibb.co/Sf8sH9b/textured-paper-light.png');
+    mix-blend-mode: multiply;
+    
+
+}
+
+.flower {
+    position: absolute;
+    top: -10vh;
+    will-change: transform;
+    animation-name: fall;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+    animation-fill-mode: forwards;
+}
+
+.flower img {
+    display: block;
+    width: 100%;
+    height: auto;
+    animation-name: spin;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(120vh);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* --- Page content --- */
+
+.logo img {
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+.logo {
+    margin: 0 auto;
+    width: fit-content;
+    display: flex;
+    justify-content: center;
+}
+
+.nav-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    grid-column-gap: 0px;
+    grid-row-gap: 0px;
+}
+
+.nav-link {
+    padding: 24px 0;
+    height: 64px;
+    width: 100%;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-link:nth-of-type(1){
+    background-color: #ffb6d9;
+}
+.nav-link:nth-of-type(2){
+    background-color: #d0f2ff;
+}
+.nav-link:nth-of-type(3){
+    background-color: #e2c6ff;
+}
+.nav-link:nth-of-type(4){
+    background-color: #ffe98a;
+}
+.nav-link:nth-of-type(5){
+    background-color: #ffb6d9;
+}
+.nav-link:nth-of-type(6){
+    background-color: #d0f2ff;
+}
